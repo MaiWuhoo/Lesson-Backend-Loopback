@@ -7,13 +7,13 @@ import {
   Where,
 } from '@loopback/repository';
 import {
-  post,
-  param,
+  del,
   get,
   getModelSchemaRef,
+  param,
   patch,
+  post,
   put,
-  del,
   requestBody,
   response,
 } from '@loopback/rest';
@@ -23,7 +23,7 @@ import {OfficesRepository} from '../repositories';
 export class OfficesController {
   constructor(
     @repository(OfficesRepository)
-    public officesRepository : OfficesRepository,
+    public officesRepository: OfficesRepository,
   ) {}
 
   @post('/offices')
@@ -44,7 +44,24 @@ export class OfficesController {
     })
     offices: Omit<Offices, 'officeCode'>,
   ): Promise<Offices> {
-    return this.officesRepository.create(offices);
+    // Find last office code
+    const lastOffice = await this.officesRepository.findOne({
+      order: ['officeCode DESC'],
+    });
+
+    // Generate next number as string
+    let nextNumber = 1;
+    if (lastOffice && lastOffice.officeCode) {
+      // Convert string to number, then +1
+      nextNumber = parseInt(lastOffice.officeCode) + 1;
+    }
+
+    const newOffice = {
+      ...offices,
+      officeCode: nextNumber.toString(), // Convert back to string
+    };
+
+    return this.officesRepository.create(newOffice);
   }
 
   @get('/offices/count')
@@ -52,9 +69,7 @@ export class OfficesController {
     description: 'Offices model count',
     content: {'application/json': {schema: CountSchema}},
   })
-  async count(
-    @param.where(Offices) where?: Where<Offices>,
-  ): Promise<Count> {
+  async count(@param.where(Offices) where?: Where<Offices>): Promise<Count> {
     return this.officesRepository.count(where);
   }
 
@@ -106,7 +121,8 @@ export class OfficesController {
   })
   async findById(
     @param.path.string('id') id: string,
-    @param.filter(Offices, {exclude: 'where'}) filter?: FilterExcludingWhere<Offices>
+    @param.filter(Offices, {exclude: 'where'})
+    filter?: FilterExcludingWhere<Offices>,
   ): Promise<Offices> {
     return this.officesRepository.findById(id, filter);
   }

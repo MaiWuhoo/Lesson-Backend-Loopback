@@ -7,13 +7,13 @@ import {
   Where,
 } from '@loopback/repository';
 import {
-  post,
-  param,
+  del,
   get,
   getModelSchemaRef,
+  param,
   patch,
+  post,
   put,
-  del,
   requestBody,
   response,
 } from '@loopback/rest';
@@ -23,7 +23,7 @@ import {PaymentsRepository} from '../repositories';
 export class PaymentsController {
   constructor(
     @repository(PaymentsRepository)
-    public paymentsRepository : PaymentsRepository,
+    public paymentsRepository: PaymentsRepository,
   ) {}
 
   @post('/payments')
@@ -37,12 +37,11 @@ export class PaymentsController {
         'application/json': {
           schema: getModelSchemaRef(Payments, {
             title: 'NewPayments',
-            exclude: ['customerNumber'],
           }),
         },
       },
     })
-    payments: Omit<Payments, 'customerNumber'>,
+    payments: Payments, // <-- Full type
   ): Promise<Payments> {
     return this.paymentsRepository.create(payments);
   }
@@ -52,9 +51,7 @@ export class PaymentsController {
     description: 'Payments model count',
     content: {'application/json': {schema: CountSchema}},
   })
-  async count(
-    @param.where(Payments) where?: Where<Payments>,
-  ): Promise<Count> {
+  async count(@param.where(Payments) where?: Where<Payments>): Promise<Count> {
     return this.paymentsRepository.count(where);
   }
 
@@ -106,7 +103,8 @@ export class PaymentsController {
   })
   async findById(
     @param.path.number('id') id: number,
-    @param.filter(Payments, {exclude: 'where'}) filter?: FilterExcludingWhere<Payments>
+    @param.filter(Payments, {exclude: 'where'})
+    filter?: FilterExcludingWhere<Payments>,
   ): Promise<Payments> {
     return this.paymentsRepository.findById(id, filter);
   }

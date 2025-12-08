@@ -2,22 +2,22 @@ import {Entity, model, property} from '@loopback/repository';
 
 @model({
   settings: {
-    mysql: {schema: 'classicmodels', table: 'customers'}
-  }
+    mysql: {schema: 'classicmodels', table: 'customers'},
+  },
 })
 export class Customers extends Entity {
   @property({
     type: 'number',
     id: true,
-    generated: false,
-    required: true,
+    generated: true,
+
     precision: 10,
     scale: 0,
     mysql: {
       columnName: 'customerNumber',
       dataType: 'int',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   customerNumber: number;
 
@@ -28,8 +28,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'customerName',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   customerName: string;
 
@@ -40,8 +40,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'contactLastName',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   contactLastName: string;
 
@@ -52,8 +52,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'contactFirstName',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   contactFirstName: string;
 
@@ -64,8 +64,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'phone',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   phone: string;
 
@@ -76,8 +76,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'addressLine1',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   addressLine1: string;
 
@@ -87,8 +87,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'addressLine2',
       dataType: 'varchar',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   addressLine2?: string;
 
@@ -99,8 +99,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'city',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   city: string;
 
@@ -110,8 +110,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'state',
       dataType: 'varchar',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   state?: string;
 
@@ -121,8 +121,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'postalCode',
       dataType: 'varchar',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   postalCode?: string;
 
@@ -133,8 +133,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'country',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   country: string;
 
@@ -145,8 +145,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'salesRepEmployeeNumber',
       dataType: 'int',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   salesRepEmployeeNumber?: number;
 
@@ -157,8 +157,8 @@ export class Customers extends Entity {
     mysql: {
       columnName: 'creditLimit',
       dataType: 'decimal',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   creditLimit?: number;
 

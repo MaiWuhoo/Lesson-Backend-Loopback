@@ -7,13 +7,13 @@ import {
   Where,
 } from '@loopback/repository';
 import {
-  post,
-  param,
+  del,
   get,
   getModelSchemaRef,
+  param,
   patch,
+  post,
   put,
-  del,
   requestBody,
   response,
 } from '@loopback/rest';
@@ -23,7 +23,7 @@ import {ProductlinesRepository} from '../repositories';
 export class ProductlinesController {
   constructor(
     @repository(ProductlinesRepository)
-    public productlinesRepository : ProductlinesRepository,
+    public productlinesRepository: ProductlinesRepository,
   ) {}
 
   @post('/productlines')
@@ -37,12 +37,12 @@ export class ProductlinesController {
         'application/json': {
           schema: getModelSchemaRef(Productlines, {
             title: 'NewProductlines',
-            exclude: ['productLine'],
+            // ✅ BUANG exclude
           }),
         },
       },
     })
-    productlines: Omit<Productlines, 'productLine'>,
+    productlines: Productlines, // ✅ Full type
   ): Promise<Productlines> {
     return this.productlinesRepository.create(productlines);
   }
@@ -106,7 +106,8 @@ export class ProductlinesController {
   })
   async findById(
     @param.path.string('id') id: string,
-    @param.filter(Productlines, {exclude: 'where'}) filter?: FilterExcludingWhere<Productlines>
+    @param.filter(Productlines, {exclude: 'where'})
+    filter?: FilterExcludingWhere<Productlines>,
   ): Promise<Productlines> {
     return this.productlinesRepository.findById(id, filter);
   }

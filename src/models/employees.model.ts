@@ -2,22 +2,22 @@ import {Entity, model, property} from '@loopback/repository';
 
 @model({
   settings: {
-    mysql: {schema: 'classicmodels', table: 'employees'}
-  }
+    mysql: {schema: 'classicmodels', table: 'employees'},
+  },
 })
 export class Employees extends Entity {
   @property({
     type: 'number',
     id: true,
-    generated: false,
-    required: true,
+    generated: true,
+
     precision: 10,
     scale: 0,
     mysql: {
       columnName: 'employeeNumber',
       dataType: 'int',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   employeeNumber: number;
 
@@ -28,8 +28,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'lastName',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   lastName: string;
 
@@ -40,8 +40,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'firstName',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   firstName: string;
 
@@ -52,8 +52,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'extension',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   extension: string;
 
@@ -64,8 +64,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'email',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   email: string;
 
@@ -76,8 +76,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'officeCode',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   officeCode: string;
 
@@ -88,8 +88,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'reportsTo',
       dataType: 'int',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   reportsTo?: number;
 
@@ -100,8 +100,8 @@ export class Employees extends Entity {
     mysql: {
       columnName: 'jobTitle',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   jobTitle: string;
 

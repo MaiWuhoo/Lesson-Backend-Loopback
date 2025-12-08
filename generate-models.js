@@ -25,7 +25,7 @@ ds.connect(function (err) {
     process.exit(1);
   }
 
-  console.log('✅ Connected successfully!');
+  console.log(' Connected successfully!');
 
   // ADD schema: 'classicmodels' here
   ds.discoverModelDefinitions(
@@ -36,7 +36,7 @@ ds.connect(function (err) {
         process.exit(1);
       }
 
-      console.log(`\n📊 Found ${models.length} tables\n`);
+      console.log(`\n Found ${models.length} tables\n`);
       let processedCount = 0;
 
       models.forEach(function (model) {

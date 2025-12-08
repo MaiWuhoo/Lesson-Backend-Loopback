@@ -7,13 +7,13 @@ import {
   Where,
 } from '@loopback/repository';
 import {
-  post,
-  param,
+  del,
   get,
   getModelSchemaRef,
+  param,
   patch,
+  post,
   put,
-  del,
   requestBody,
   response,
 } from '@loopback/rest';
@@ -23,7 +23,7 @@ import {OrderdetailsRepository} from '../repositories';
 export class OrderdetailsController {
   constructor(
     @repository(OrderdetailsRepository)
-    public orderdetailsRepository : OrderdetailsRepository,
+    public orderdetailsRepository: OrderdetailsRepository,
   ) {}
 
   @post('/orderdetails')
@@ -37,12 +37,12 @@ export class OrderdetailsController {
         'application/json': {
           schema: getModelSchemaRef(Orderdetails, {
             title: 'NewOrderdetails',
-            exclude: ['orderNumber'],
+            // BUANG exclude: ['orderNumber']
           }),
         },
       },
     })
-    orderdetails: Omit<Orderdetails, 'orderNumber'>,
+    orderdetails: Orderdetails, // <-- Full type, bukan Omit
   ): Promise<Orderdetails> {
     return this.orderdetailsRepository.create(orderdetails);
   }
@@ -106,7 +106,8 @@ export class OrderdetailsController {
   })
   async findById(
     @param.path.number('id') id: number,
-    @param.filter(Orderdetails, {exclude: 'where'}) filter?: FilterExcludingWhere<Orderdetails>
+    @param.filter(Orderdetails, {exclude: 'where'})
+    filter?: FilterExcludingWhere<Orderdetails>,
   ): Promise<Orderdetails> {
     return this.orderdetailsRepository.findById(id, filter);
   }

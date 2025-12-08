@@ -2,21 +2,21 @@ import {Entity, model, property} from '@loopback/repository';
 
 @model({
   settings: {
-    mysql: {schema: 'classicmodels', table: 'products'}
-  }
+    mysql: {schema: 'classicmodels', table: 'products'},
+  },
 })
 export class Products extends Entity {
   @property({
     type: 'string',
     id: true,
     generated: false,
-    required: true,
+
     length: 15,
     mysql: {
       columnName: 'productCode',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productCode: string;
 
@@ -27,8 +27,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'productName',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productName: string;
 
@@ -39,8 +39,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'productLine',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productLine: string;
 
@@ -51,8 +51,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'productScale',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productScale: string;
 
@@ -63,8 +63,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'productVendor',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productVendor: string;
 
@@ -75,8 +75,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'productDescription',
       dataType: 'text',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productDescription: string;
 
@@ -88,8 +88,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'quantityInStock',
       dataType: 'smallint',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   quantityInStock: number;
 
@@ -101,8 +101,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'buyPrice',
       dataType: 'decimal',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   buyPrice: number;
 
@@ -114,8 +114,8 @@ export class Products extends Entity {
     mysql: {
       columnName: 'MSRP',
       dataType: 'decimal',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   msrp: number;
 

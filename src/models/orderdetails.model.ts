@@ -2,8 +2,8 @@ import {Entity, model, property} from '@loopback/repository';
 
 @model({
   settings: {
-    mysql: {schema: 'classicmodels', table: 'orderdetails'}
-  }
+    mysql: {schema: 'classicmodels', table: 'orderdetails'},
+  },
 })
 export class Orderdetails extends Entity {
   @property({
@@ -16,22 +16,22 @@ export class Orderdetails extends Entity {
     mysql: {
       columnName: 'orderNumber',
       dataType: 'int',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   orderNumber: number;
 
   @property({
     type: 'string',
     id: true,
-    generated: false,
-    required: true,
+    generated: true,
+
     length: 15,
     mysql: {
       columnName: 'productCode',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   productCode: string;
 
@@ -43,8 +43,8 @@ export class Orderdetails extends Entity {
     mysql: {
       columnName: 'quantityOrdered',
       dataType: 'int',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   quantityOrdered: number;
 
@@ -56,8 +56,8 @@ export class Orderdetails extends Entity {
     mysql: {
       columnName: 'priceEach',
       dataType: 'decimal',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   priceEach: number;
 
@@ -69,8 +69,8 @@ export class Orderdetails extends Entity {
     mysql: {
       columnName: 'orderLineNumber',
       dataType: 'smallint',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   orderLineNumber: number;
 

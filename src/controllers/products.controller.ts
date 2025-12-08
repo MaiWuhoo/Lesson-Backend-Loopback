@@ -7,13 +7,13 @@ import {
   Where,
 } from '@loopback/repository';
 import {
-  post,
-  param,
+  del,
   get,
   getModelSchemaRef,
+  param,
   patch,
+  post,
   put,
-  del,
   requestBody,
   response,
 } from '@loopback/rest';
@@ -23,14 +23,10 @@ import {ProductsRepository} from '../repositories';
 export class ProductsController {
   constructor(
     @repository(ProductsRepository)
-    public productsRepository : ProductsRepository,
+    public productsRepository: ProductsRepository,
   ) {}
 
   @post('/products')
-  @response(200, {
-    description: 'Products model instance',
-    content: {'application/json': {schema: getModelSchemaRef(Products)}},
-  })
   async create(
     @requestBody({
       content: {
@@ -44,7 +40,43 @@ export class ProductsController {
     })
     products: Omit<Products, 'productCode'>,
   ): Promise<Products> {
-    return this.productsRepository.create(products);
+    // Generate prefix based on productLine
+    const linePrefix =
+      products.productLine === 'Motorcycles'
+        ? 'S10'
+        : products.productLine === 'Classic Cars'
+          ? 'S18'
+          : products.productLine === 'Planes'
+            ? 'S72'
+            : products.productLine === 'Ships'
+              ? 'S50'
+              : 'S99';
+
+    // Find last product with SAME prefix (important!)
+    const lastProduct = await this.productsRepository.findOne({
+      where: {
+        productCode: {like: `${linePrefix}_%`}, // <-- FILTER BY PREFIX!
+      },
+      order: ['productCode DESC'],
+    });
+
+    // Extract number from last code
+    let nextNumber = 1;
+    if (lastProduct && lastProduct.productCode) {
+      const match = lastProduct.productCode.match(/_(\d+)$/);
+      if (match) {
+        nextNumber = parseInt(match[1]) + 1;
+      }
+    }
+
+    const newProductCode = `${linePrefix}_${nextNumber}`;
+
+    const newProduct = {
+      ...products,
+      productCode: newProductCode,
+    };
+
+    return this.productsRepository.create(newProduct);
   }
 
   @get('/products/count')
@@ -52,9 +84,7 @@ export class ProductsController {
     description: 'Products model count',
     content: {'application/json': {schema: CountSchema}},
   })
-  async count(
-    @param.where(Products) where?: Where<Products>,
-  ): Promise<Count> {
+  async count(@param.where(Products) where?: Where<Products>): Promise<Count> {
     return this.productsRepository.count(where);
   }
 
@@ -106,7 +136,8 @@ export class ProductsController {
   })
   async findById(
     @param.path.string('id') id: string,
-    @param.filter(Products, {exclude: 'where'}) filter?: FilterExcludingWhere<Products>
+    @param.filter(Products, {exclude: 'where'})
+    filter?: FilterExcludingWhere<Products>,
   ): Promise<Products> {
     return this.productsRepository.findById(id, filter);
   }

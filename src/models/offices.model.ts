@@ -2,8 +2,8 @@ import {Entity, model, property} from '@loopback/repository';
 
 @model({
   settings: {
-    mysql: {schema: 'classicmodels', table: 'offices'}
-  }
+    mysql: {schema: 'classicmodels', table: 'offices'},
+  },
 })
 export class Offices extends Entity {
   @property({
@@ -15,8 +15,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'officeCode',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   officeCode: string;
 
@@ -27,8 +27,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'city',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   city: string;
 
@@ -39,8 +39,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'phone',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   phone: string;
 
@@ -51,8 +51,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'addressLine1',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   addressLine1: string;
 
@@ -62,8 +62,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'addressLine2',
       dataType: 'varchar',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   addressLine2?: string;
 
@@ -73,8 +73,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'state',
       dataType: 'varchar',
-      nullable: 'Y'
-    }
+      nullable: 'Y',
+    },
   })
   state?: string;
 
@@ -85,8 +85,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'country',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   country: string;
 
@@ -97,8 +97,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'postalCode',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   postalCode: string;
 
@@ -109,8 +109,8 @@ export class Offices extends Entity {
     mysql: {
       columnName: 'territory',
       dataType: 'varchar',
-      nullable: 'N'
-    }
+      nullable: 'N',
+    },
   })
   territory: string;
 

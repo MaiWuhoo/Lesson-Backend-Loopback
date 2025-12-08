@@ -9,8 +9,8 @@ export class Orders extends Entity {
   @property({
     type: 'number',
     id: true,
-    generated: false,
-    required: true,
+    generated: true,
+
     precision: 10,
     scale: 0,
     mysql: {

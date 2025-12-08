@@ -10,7 +10,6 @@ export class Productlines extends Entity {
     type: 'string',
     id: true,
     generated: false,
-    required: true,
     length: 50,
     mysql: {
       columnName: 'productLine',
@@ -18,7 +17,7 @@ export class Productlines extends Entity {
       nullable: 'N',
     },
   })
-  productLine: string;
+  productLine?: string;
 
   @property({
     type: 'string',
